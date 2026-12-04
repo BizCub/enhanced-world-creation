@@ -45,7 +45,7 @@ public interface Config {
         return WorldTypes.DEFAULT;
     }
 
-    default List<String> flatLayers() {
+    default List<FlatLayer> flatLayers() {
         return new ArrayList<>();
     }
 

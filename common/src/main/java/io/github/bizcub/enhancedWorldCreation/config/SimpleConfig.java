@@ -1,5 +1,6 @@
 package io.github.bizcub.enhancedWorldCreation.config;
 
+import com.google.gson.annotations.JsonAdapter;
 import io.github.bizcub.enhancedWorldCreation.Main;
 import io.github.bizcub.simpleConfigLib.autoconfig.ConfigHolder;
 import io.github.bizcub.simpleConfigLib.autoconfig.ConfigSide;
@@ -27,7 +28,9 @@ public class SimpleConfig implements Config {
     @EnumConfig(translate = true)
     public WorldTypes worldTypes = Config.super.worldTypes();
 
-    public List<String> flatLayers = Config.super.flatLayers();
+    @JsonAdapter(FlatLayer.LegacyReader.class)
+    @ListConfig(translateElements = true)
+    public List<FlatLayer> flatLayers = Config.super.flatLayers();
 
     public String flatBiome = Config.super.flatBiome();
 
@@ -68,7 +71,7 @@ public class SimpleConfig implements Config {
     }
 
     @Override
-    public List<String> flatLayers() {
+    public List<FlatLayer> flatLayers() {
         return this.flatLayers;
     }
 

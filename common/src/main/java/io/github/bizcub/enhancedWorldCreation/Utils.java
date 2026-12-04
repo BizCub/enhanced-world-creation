@@ -12,6 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.flat.FlatLayerInfo;
 import net.minecraft.world.level.storage.LevelResource;
 import org.apache.commons.io.FileUtils;
@@ -27,7 +28,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.zip.ZipEntry;
@@ -65,21 +65,19 @@ public class Utils {
     }
 
     public static Block getBlockById(String blockId, RegistryAccess registryAccess) {
-        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, Utils.getDefaultId(blockId));
+        Identifier id = Identifier.tryParse(blockId);
+        if (id == null) return null;
         Registry<Block> blocks = registryAccess.lookupOrThrow(Registries.BLOCK);
-        return blocks.getValue(blockKey);
+        return blocks.get(id).map(Holder::value).orElse(null);
     }
 
     public static List<FlatLayerInfo> getFlatLayers(RegistryAccess registryAccess) {
         List<FlatLayerInfo> layers = new ArrayList<>();
         Config.get().flatLayers().forEach(flatLayer -> {
-            boolean isHaveStar = flatLayer.split("\\*").length >= 2;
-            List<String> layerSplit = Arrays.asList(flatLayer.split("\\*"));
-            int blockCount = isHaveStar ? Integer.parseInt(layerSplit.get(0)) : 1;
-            String layer = isHaveStar ? layerSplit.get(1) : flatLayer;
-            Block block = getBlockById(layer, registryAccess);
+            if (flatLayer.height < 0 || flatLayer.height > DimensionType.Y_SIZE) return;
+            Block block = getBlockById(flatLayer.block, registryAccess);
             if (block != null)
-                layers.add(new FlatLayerInfo(blockCount, block));
+                layers.add(new FlatLayerInfo(flatLayer.height, block));
         });
         Collections.reverse(layers);
         return layers;
