@@ -1,4 +1,4 @@
-package io.github.bizcub.enhancedWorldCreation.platform;
+package io.github.bizcub.enhancedWorldCreation.forge;
 
 import io.github.bizcub.enhancedWorldCreation.Main;
 import io.github.bizcub.enhancedWorldCreation.config.ConfigHelper;
