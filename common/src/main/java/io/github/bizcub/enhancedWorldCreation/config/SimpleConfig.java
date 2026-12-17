@@ -21,8 +21,10 @@ public class SimpleConfig implements Config {
     public GameModes gameModes = Config.super.gameModes();
 
     @EnumConfig(translate = true)
+    @DependsOn(field = "gameModes", value = "HARDCORE", invert = true)
     public Difficulties difficulties = Config.super.difficulties();
 
+    @DependsOn(field = "gameModes", value = "HARDCORE", invert = true)
     public boolean allowCommands = Config.super.allowCommands();
 
     @EnumConfig(translate = true)
@@ -30,19 +32,24 @@ public class SimpleConfig implements Config {
 
     @JsonAdapter(FlatLayer.LegacyReader.class)
     @ListConfig(translateElements = true)
+    @DependsOn(field = "worldTypes", value = {"SUPERFLAT", "FLAT_ALL_DIMENSIONS"}, hide = true)
     public List<FlatLayer> flatLayers = Config.super.flatLayers();
 
+    @DependsOn(field = "worldTypes", value = {"SUPERFLAT", "FLAT_ALL_DIMENSIONS"}, hide = true)
     public String flatBiome = Config.super.flatBiome();
 
+    @DependsOn(field = "worldTypes", value = "SINGLE_BIOME", hide = true)
     public String singleBiome = Config.super.singleBiome();
 
     public String seed = Config.super.seed();
 
     public boolean generateStructures = Config.super.generateStructures();
 
+    @DependsOn(field = "gameModes", value = "HARDCORE", invert = true)
     public boolean bonusChest = Config.super.bonusChest();
 
     @Tooltip
+    @DependsOn(field = "worldTypes", value = {"SUPERFLAT", "FLAT_ALL_DIMENSIONS"}, hide = true)
     public boolean decoration = Config.super.decoration();
 
     @Override

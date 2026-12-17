@@ -4,6 +4,7 @@ import io.github.bizcub.enhancedWorldCreation.Main;
 import io.github.bizcub.enhancedWorldCreation.Utils;
 import io.github.bizcub.enhancedWorldCreation.config.Config;
 import io.github.bizcub.enhancedWorldCreation.config.ConfigHelper;
+import io.github.bizcub.enhancedWorldCreation.config.WorldTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraft.client.gui.screens.worldselection.PresetEditor;
@@ -69,7 +70,7 @@ public class CreateWorldScreenMixin {
                     settings.structureOverrides(),
                     Utils.getBiomeById(Config.get().flatBiome(), registryAccess)
             )));
-        } else {
+        } else if (Config.get().worldTypes() == WorldTypes.SINGLE_BIOME) {
             uiState.updateDimensions(PresetEditor.fixedBiomeConfigurator(Utils.getBiomeById(
                     Config.get().singleBiome(), registryAccess
             )));
